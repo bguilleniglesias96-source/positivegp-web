@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PositiveGP | Baterías de competición para patinetes y bicicletas eléctricas</title>
+<meta name="description" content="Baterías de litio nacidas en los circuitos, ensayadas en laboratorio y fabricadas en España. Para patinetes, bicicletas y motos eléctricas. 3 años de garantía.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,900&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f5f5f7;--mute:#a1a1a6;--line:#2c2c2e;--panel:#111113;--green:#34d63a;--r:28px;--gut:max(22px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:var(--ink);font:400 17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif;letter-spacing:-.018em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0;padding:0}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Segoe UI",sans-serif;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,96px);line-height:1.02;letter-spacing:-.045em}
+h2{font-size:clamp(38px,5.6vw,72px);line-height:1.05;letter-spacing:-.04em}
+h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15;letter-spacing:-.025em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.lead{font-size:clamp(19px,1.9vw,24px);line-height:1.4;color:var(--mute);font-weight:500;letter-spacing:-.022em;text-wrap:pretty}
+.lead b{color:var(--ink);font-weight:600}
+.wrap{padding-inline:var(--gut)}
+.sec{padding-block:clamp(90px,13vw,180px)}
+.head{max-width:900px;display:grid;gap:22px}
+.head.mid{margin-inline:auto;text-align:center;justify-items:center}.head.mid .lead{max-width:680px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:var(--green);color:#001a02;font-weight:600;cursor:pointer;transition:background .25s}
+.btn:hover{background:#5be560}
+
+/* Barra */
+.nav{position:sticky;top:0;z-index:20;background:rgba(18,18,20,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.1)}
+.nav>div{height:54px;display:flex;align-items:center;gap:28px}
+.brand{font-weight:600;font-size:20px;letter-spacing:-.035em;margin-right:auto;display:flex;align-items:center;gap:7px;min-height:44px}
+.brand svg{height:19px;fill:var(--green)}
+.nav a:not(.btn,.brand){font-size:13px;color:#d2d2d7;padding-block:12px}.nav a:not(.btn,.brand):hover{color:#fff}
+.nav .btn{min-height:32px;padding:0 15px;font-size:13px}
+@media(max-width:820px){.nav a:not(.btn,.brand){display:none}.nav .btn{min-height:38px}}
+
+/* Portada */
+.hero{height:calc(100svh - 55px);min-height:620px;max-height:1050px;position:relative;overflow:clip;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero-t{position:relative;z-index:2;padding:clamp(34px,6vh,72px) 22px 0;display:grid;gap:10px}
+.hero-t p{font-size:clamp(19px,2.2vw,27px);font-weight:600;letter-spacing:-.03em}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::before{content:"";position:absolute;left:50%;bottom:-24%;width:min(1300px,150vw);height:72%;translate:-50% 0;background:radial-gradient(closest-side,#23262b,#0b0c0e 55%,transparent)}
+.pill{position:absolute;z-index:3;bottom:clamp(20px,4vh,40px);display:flex;align-items:center;gap:22px;padding:9px 9px 9px 26px;border-radius:99px;background:rgba(44,44,48,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* Lo esencial */
+.row{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(32px,4vw,56px)}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:0;background:#242427;cursor:pointer;display:grid;place-items:center}.arrows button:hover{background:#36363a}
+.arrows svg,.pick svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:none;width:min(1000px,84vw);height:clamp(480px,46vw,600px);scroll-snap-align:start;position:relative;overflow:clip;border-radius:var(--r);background:var(--panel);display:flex;align-items:center}
+.card p{position:relative;z-index:1;width:35%;margin-left:clamp(24px,4vw,56px);font-size:clamp(20px,2.1vw,27px);line-height:1.22;font-weight:600;letter-spacing:-.028em;color:var(--mute)}
+.card p b{color:var(--ink);font-weight:600}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.45) 45%,transparent 75%)}
+.card.shade p{z-index:2;color:#e3e3e8}
+.card .big{position:absolute;right:6%;top:50%;translate:0 -50%;font-size:min(30vw,390px);line-height:.8;font-weight:600;letter-spacing:-.07em;background:linear-gradient(160deg,#fff,#6b6f75 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.05em .08em}
+.dots{display:flex;justify-content:center;gap:0;margin-top:26px}
+.dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0;transition:width .35s}
+.dots i{width:8px;height:8px;border-radius:9px;background:#5a5a5f;transition:.35s}.dots [aria-current=true]{width:62px}.dots [aria-current=true] i{width:44px;background:#fff}
+@media(max-width:700px){.card{align-items:start;height:520px}.card p{width:auto;margin:28px 26px}.card.shade::after{background:linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.35) 55%,transparent)}.card img.low{top:28%;height:72%}.card .big{top:auto;bottom:6%;translate:0;font-size:240px}.arrows{display:none}}
+
+/* Desmontaje */
+.intro{padding-bottom:40px}
+.pin{height:620vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:clip}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:var(--gut);top:50%;translate:0 -50%;width:min(390px,34vw);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s;pointer-events:none;display:grid;gap:14px}
+.cap.on{opacity:1;transform:none}
+.cap h3{font-size:clamp(30px,3.6vw,48px);line-height:1.06;letter-spacing:-.035em}
+.cap p{color:var(--mute);font-size:19px;font-weight:500;line-height:1.42}
+.bar{position:absolute;right:26px;top:50%;translate:0 -50%;width:3px;height:120px;border-radius:9px;background:#2c2c2e;overflow:clip}.bar i{display:block;height:100%;background:#fff;transform-origin:top;transform:scaleY(0)}
+.note{font-size:13px;color:#8e8e93}
+.stick .note{position:absolute;bottom:20px;left:var(--gut);right:var(--gut)}
+@media(max-width:820px){.cap{width:auto;right:var(--gut);top:auto;bottom:80px;translate:0}.cap p{font-size:17px}.bar{display:none}}
+
+/* Cifras */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,6vw,76px) 24px;text-align:center;margin-top:clamp(60px,8vw,110px)}
+.nums dt{font-size:15px;font-weight:600;color:var(--mute);margin-top:8px}
+.nums dd{font-size:clamp(34px,5vw,64px);line-height:1;font-weight:600;letter-spacing:-.045em}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Circuito */
+.race{position:relative;min-height:clamp(860px,115vh,1080px);display:flex;align-items:end;overflow:clip}
+.race>img{position:absolute;inset:0 0 auto;width:100%;height:68%;object-fit:cover;object-position:46% 50%}
+.race::after{content:"";position:absolute;inset:0;background:linear-gradient(#000,transparent 20%,transparent 42%,#000 68%)}
+.race>div{position:relative;z-index:1;width:100%;padding-bottom:40px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:44px clamp(20px,6vw,80px)}
+.podium p{color:var(--mute);font-weight:500}.podium b{display:block;color:var(--ink);font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.04em;font-weight:600;margin-bottom:6px}
+@media(max-width:700px){.podium{grid-template-columns:1fr}.race{min-height:0;padding-top:300px}.race>img{height:340px}.race::after{height:342px;background:linear-gradient(#000,transparent 25%,transparent 65%,#000)}}
+
+/* Ensayos */
+.tests{list-style:none;margin-top:clamp(50px,7vw,90px)}
+.tests li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 28px;gap:20px;align-items:center;padding-block:clamp(18px,2.2vw,28px);border-top:1px solid var(--line)}
+.tests li:last-child{border-bottom:1px solid var(--line)}
+.tests b{font-size:clamp(22px,3vw,38px);font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.tests span{color:var(--mute)}.tests svg{fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:600px){.tests li{grid-template-columns:minmax(0,1fr) 28px}.tests span{grid-row:2}}
+
+/* Visor */
+.view{position:relative;height:min(74vh,700px);min-height:460px;margin-top:40px;border-radius:var(--r);background:radial-gradient(60% 65% at 50% 58%,#25282d,#0d0e10);overflow:clip}
+.view canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.view canvas:active{cursor:grabbing}
+.view output{position:absolute;top:28px;left:0;right:0;text-align:center;font-weight:600;pointer-events:none;padding-inline:20px}.view output span{display:block;color:var(--mute);font-weight:500;font-size:15px}
+.pick{position:absolute;bottom:22px;left:50%;translate:-50% 0;display:flex;padding:5px;border-radius:99px;background:rgba(50,50,54,.8);width:max-content;max-width:calc(100% - 24px)}
+.pick button{border:0;background:none;border-radius:99px;min-height:44px;padding:0 20px;cursor:pointer;font-weight:600;font-size:15px;color:#d2d2d7}
+.pick [aria-pressed=true]{background:#f5f5f7;color:#000}
+@media(max-width:480px){.pick button{padding:0 12px;font-size:14px}}
+
+/* Zona clara */
+.light{background:#f5f5f7;color:#1d1d1f;--ink:#1d1d1f;--mute:#6e6e73;--line:#d2d2d7}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,72px)}
+.model{background:#fff;border-radius:var(--r);padding:0 28px 30px;display:flex;flex-direction:column;overflow:clip}
+.model .pic{margin-inline:-28px;height:290px;background:#0b0c0e;margin-bottom:28px}.model .pic img{width:100%;height:100%;object-fit:cover}
+.model .price{font-size:21px;font-weight:600;margin-top:8px}.model .price small{font-size:14px;color:var(--mute);font-weight:400}
+.model dl{margin:22px 0 26px}.model dl div{display:flex;justify-content:space-between;gap:12px;padding-block:10px;border-top:1px solid #e8e8ed;font-size:15px}.model dt{color:var(--mute)}.model dd{font-weight:600;text-align:right}
+.model .btn{margin-top:auto}
+@media(max-width:940px){.models{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.duo>*{background:#fff;border-radius:var(--r);padding:clamp(28px,4vw,52px);display:grid;gap:14px;align-content:start}
+.duo p{color:var(--mute);font-weight:500}.duo a{color:#0a7a12;font-weight:600;padding-block:10px}.duo a:hover{text-decoration:underline}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+blockquote{max-width:940px;margin:clamp(80px,11vw,150px) auto 0;text-align:center;font-size:clamp(26px,3.8vw,46px);line-height:1.16;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+blockquote footer{font-size:17px;letter-spacing:-.015em;font-weight:500;color:var(--mute);margin-top:26px}
+
+/* Preguntas y contacto */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:40px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding-block:24px;font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.25}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:400;font-size:28px;line-height:.9;transition:rotate .3s}[open]>summary::after{rotate:45deg}
+details p{color:var(--mute);padding:0 40px 28px 0}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,110px);align-items:start}
+.contact ul{list-style:none;margin-top:36px;font-size:19px;font-weight:600}.contact li a{display:inline-block;padding-block:8px}.contact li a:hover{color:var(--green)}.contact li span{color:var(--mute);font-weight:500}
+form{display:grid;gap:14px;background:var(--panel);border-radius:var(--r);padding:clamp(24px,3.4vw,44px)}
+label{display:grid;gap:7px;font-size:14px;color:var(--mute);font-weight:500}
+input,select{width:100%;height:54px;border-radius:14px;border:1px solid #48484c;background:#1c1c1e;padding:0 16px;font-size:17px;color:#f5f5f7}
+form .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form .btn{min-height:52px;margin-top:8px}
+@media(max-width:820px){.faq,.contact{grid-template-columns:1fr}}
+.foot{border-top:1px solid var(--line);padding-block:28px 44px;font-size:13px;color:#8e8e93;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.foot a{color:#d2d2d7;margin-left:20px;padding-block:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal"><div class="wrap">
+  <a class="brand" href="#inicio"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M8 0 0 11h5L3.500 20 12 8H7z"/></svg>PositiveGP</a>
+  <a href="#interior">Tecnología</a><a href="#circuito">Competición</a><a href="#ensayos">Seguridad</a><a href="#modelos">Modelos</a><a href="#preguntas">Preguntas</a>
+  <a class="btn" href="#contacto">Presupuesto</a>
+</div></nav>
+
+<main>
+<header class="hero" id="inicio">
+  <canvas id="c-hero" role="img" aria-label="Batería PositiveGP con carcasa de acero, en 3D"></canvas>
+  <div class="hero-t"><p>Baterías PositiveGP</p><h1>Nacida para correr.</h1></div>
+  <div class="pill">Desde 200 €, IVA incluido <a class="btn" href="#modelos">Ver modelos</a></div>
+</header>
+
+<section class="sec" aria-labelledby="t-ess">
+  <div class="wrap row"><h2 id="t-ess">Lo esencial.</h2><div class="arrows">
+    <button id="prev" aria-label="Anterior"><svg viewBox="0 0 20 20"><path d="m12.500 4-6 6 6 6"/></svg></button><button id="next" aria-label="Siguiente"><svg viewBox="0 0 20 20"><path d="m7.500 4 6 6-6 6"/></svg></button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Características principales">
+    <article class="card"><img class="low" data-snap="cells" alt="Celdas y pletinas de níquel del interior de la batería"><p><b>Celdas Samsung o LG.</b> Alta densidad energética, de 250 Wh/kg, en lotes equilibrados.</p></article>
+    <article class="card shade"><img src="https://primary.jwwb.nl/public/p/f/f/temp-rezkqtnylrvzfcbbnpgr/img_20250218_180431-high-z09g20.jpg" alt="Piloto de PositiveGP inclinando la moto eléctrica en una curva"><p><b>Desarrollada en circuito.</b> Compitiendo con motos eléctricas desde 2019.</p></article>
+    <article class="card"><img class="low" data-snap="bms" alt="Placa electrónica BMS de la batería"><p><b>Un BMS a prueba de carreras.</b> Los que fallaron en la pista se quedaron fuera.</p></article>
+    <article class="card"><span class="big" aria-hidden="true">3</span><p><b>Tres años de garantía.</b> Fabricación y soporte técnico en España. Sin intermediarios.</p></article>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<section id="interior" aria-labelledby="t-int">
+  <div class="wrap intro"><div class="head mid"><h2 id="t-int">Lo que importa va por dentro.</h2><p class="lead">Calor, vibración, impactos y mucha corriente. <b>Cada capa está ahí porque la competición lo exigió.</b></p></div></div>
+  <div class="pin" id="pin"><div class="stick">
+    <canvas id="c-pin" role="img" aria-label="Despiece en 3D de la batería: carcasa, amortiguación, celdas y BMS"></canvas>
+    <div class="cap"><h3>Cerrada, parece sencilla.</h3><p>30 × 14,5 × 9 cm y 6,8 kg. Sigue bajando para abrirla.</p></div>
+    <div class="cap"><h3>Coraza de metal.</h3><p>Una caja metálica encapsula todo el conjunto y lo protege de golpes y caídas.</p></div>
+    <div class="cap"><h3>Amortiguación propia.</h3><p>Un sistema amortiguador protege las celdas del bacheado de cada día.</p></div>
+    <div class="cap"><h3>Energía, celda a celda.</h3><p>Primeras marcas, Samsung o LG, equilibradas entre sí para rendir de forma uniforme hasta el final.</p></div>
+    <div class="cap"><h3>El cerebro que vigila.</h3><p>El BMS controla la carga y la descarga, y corta la corriente ante un cortocircuito o un exceso de temperatura.</p></div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <p class="note">Recreación 3D orientativa. La disposición interior puede variar según el modelo.</p>
+  </div></div>
+  <div class="wrap sec"><div class="head mid"><h2>Más camino. Menos enchufe.</h2><p class="lead">La batería de 48 V para patinete, en cifras.</p></div>
+    <dl class="nums">
+      <div><dt>de energía</dt><dd>1.440 Wh</dd></div><div><dt>de capacidad</dt><dd>30 Ah</dd></div><div><dt>de potencia máxima</dt><dd>1.200 W</dd></div>
+      <div><dt>ciclos de carga, normalmente</dt><dd>+300</dd></div><div><dt>de peso</dt><dd>6,8 kg</dd></div><div><dt>de garantía</dt><dd>3 años</dd></div>
+    </dl></div>
+</section>
+
+<section class="race" id="circuito" aria-labelledby="t-race">
+  <img src="https://primary.jwwb.nl/public/p/f/f/temp-rezkqtnylrvzfcbbnpgr/calafat-11-05-2024-high.jpg" alt="Moto eléctrica de PositiveGP a toda velocidad en el circuito de Calafat">
+  <div class="wrap"><div class="head"><h2 id="t-race">Si aguanta el circuito, aguanta la ciudad.</h2><p class="lead">Queríamos ganar a las motos de gasolina. Para eso hizo falta una batería que no existía.</p></div>
+    <div class="podium"><p><b>41 podios</b>entre 2021 y 2026, en campeonatos eléctricos y carreras de resistencia.</p><p><b>Campeones</b>de la Copa nacional Motoscoot en 2022, 2025 y 2026.</p><p><b>1.º y 2.º equipo</b>en el Campeonato de Castilla y León en 2021 y 2022.</p></div></div>
+</section>
+
+<section class="sec wrap" id="ensayos" aria-labelledby="t-test">
+  <div class="head"><h2 id="t-test">La llevamos al límite antes que tú.</h2><p class="lead">Seis ensayos en el laboratorio independiente AITEX. <b>Seis superados.</b> Informe n.º 2025AN3326.</p></div>
+  <ul class="tests" id="tests"></ul>
+</section>
+
+<section class="wrap" aria-labelledby="t-view">
+  <div class="head mid"><h2 id="t-view">Mírala de cerca.</h2><p class="lead">Arrastra para girarla.</p></div>
+  <div class="view"><canvas id="c-view" role="img" aria-label="Visor 3D de los modelos de batería"></canvas><output id="v-out"></output>
+    <div class="pick" id="pick" role="group" aria-label="Elegir modelo"></div></div>
+</section>
+<div style="height:clamp(90px,13vw,180px)"></div>
+
+<section class="light sec" id="modelos" aria-labelledby="t-mod"><div class="wrap">
+  <div class="head"><h2 id="t-mod">¿Cuál es la tuya?</h2><p class="lead">En sustitución de la original o como batería adicional. Consúltanos otros formatos.</p></div>
+  <div class="models" id="models"></div>
+  <div class="duo">
+    <div><h3>¿Trabajas sobre ruedas?</h3><p>Condiciones especiales para repartidores y flotas. Dinos tu modelo y los kilómetros que haces al día y te enviamos un presupuesto.</p><a href="#contacto">Pedir oferta profesional</a></div>
+    <div><h3>Motos y proyectos a medida.</h3><p>Conversión de motos a eléctricas y baterías para sillas de ruedas, herramientas, campers o energía solar. Adaptamos tensión, conectores y dimensiones.</p><a href="#contacto">Contar mi proyecto</a></div>
+  </div>
+  <blockquote>«Uso el patinete todos los días, y lo cargo una vez a la semana.»<footer>José Antonio P. S., cliente de Tres Cantos</footer></blockquote>
+</div></section>
+
+<section class="sec wrap faq" id="preguntas" aria-labelledby="t-faq">
+  <h2 id="t-faq">Preguntas frecuentes.</h2>
+  <div>
+    <details open><summary>¿Aumenta la potencia de mi patinete?</summary><p>No. Fabricamos cada batería con la misma tensión nominal que la original. Lo que aumenta es la duración, y el rendimiento no baja hasta que se agota.</p></details>
+    <details><summary>¿Cómo funciona la garantía de 3 años?</summary><p>Con la factura o el ticket de compra. Nos envías la batería y la reparamos o la sustituimos por una nueva, siempre que se haya usado correctamente y no se haya manipulado por dentro.</p></details>
+    <details><summary>¿Puedo añadirla sin quitar la original?</summary><p>Sí, conectada en paralelo: la duración es la suma de ambas. Las dos baterías deben tener la misma tensión nominal y el mismo nivel de carga en el momento de unirlas. Consúltanos antes de hacer la conexión.</p></details>
+    <details><summary>¿Necesito un cargador nuevo?</summary><p>Puedes usar el cargador habitual de tu patinete o bicicleta, u otro de litio-ion compatible. La batería incluye una ficha con su voltaje de carga.</p></details>
+    <details><summary>¿Reparar o sustituir mi batería vieja?</summary><p>Recomendamos sustituirla. Una celda nueva no queda equilibrada con las demás, y cargar una batería dañada puede ser peligroso.</p></details>
+    <details><summary>¿Qué pasa con la batería al final de su vida?</summary><p>Gestionamos el reciclaje responsable de cada celda y componente.</p></details>
+  </div>
+</section>
+
+<section class="sec wrap contact" id="contacto" aria-labelledby="t-con" style="padding-top:0">
+  <div><h2 id="t-con">Hablemos de la tuya.</h2><p class="lead" style="margin-top:22px">Cuéntanos qué vehículo tienes. Respondemos en menos de 24 horas.</p>
+    <ul><li><a href="https://wa.me/34678841313">678 84 13 13</a></li><li><a href="mailto:info@positivegp.com">info@positivegp.com</a></li><li><a href="https://instagram.com/positive_gp">Instagram</a></li><li><span>Lunes a viernes, de 8:00 a 20:00<br>Tres Cantos, Madrid</span></li></ul></div>
+  <form id="form">
+    <label>Tu nombre<input id="f-name" autocomplete="name" required></label>
+    <label>Vehículo<select id="f-type"><option>Patinete eléctrico</option><option>Bicicleta eléctrica</option><option>Moto eléctrica</option><option>Otro proyecto</option></select></label>
+    <div class="two"><label>Marca y modelo<input id="f-model" required></label><label>Voltaje<input id="f-volt" placeholder="48 V"></label></div>
+    <label>Kilómetros al día<input id="f-km" inputmode="numeric"></label>
+    <button class="btn">Continuar en WhatsApp</button>
+    <p class="note">Se abrirá WhatsApp con el mensaje escrito. Tú decides si lo envías.</p>
+  </form>
+</section>
+</main>
+<footer class="wrap"><div class="foot"><span>© 2026 PositiveGP. Fabricado en España.</span></div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const tests=[['Sobrecarga forzada','Más carga de la que debería admitir.'],['Descarga forzada','Vaciada más allá de su límite.'],['Cortocircuito','El peor fallo eléctrico, provocado.'],['Estrés térmico','Cambios extremos de temperatura.'],['Vibración','La de miles de kilómetros de asfalto.'],['Choque','Impactos bruscos y repetidos.']];
+$('#tests').innerHTML=tests.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span><svg viewBox="0 0 24 24" role="img" aria-label="Superado"><path d="m4 13 5.500 5.500L20 6"/></svg></li>`).join('');
+window.MODELS=[
+ {id:'box',tab:'Patinete',name:'Patinete 48 V',wa:'patinete de 48 V',price:'575 €',s:[['Energía','1.440 Wh'],['Capacidad','30 Ah'],['Potencia máxima','1.200 W'],['Medidas','30 × 14,5 × 9 cm'],['Peso','6,8 kg']]},
+ {id:'b36',tab:'Bici 36 V',name:'Bicicleta 36 V',wa:'bicicleta de 36 V',price:'350 €',s:[['Energía','612 Wh'],['Capacidad','17 Ah'],['Potencia máxima','700 W'],['Medidas','28 × 9 cm'],['Peso','3,2 kg']]},
+ {id:'b48',tab:'Bici 48 V',name:'Bicicleta 48 V',wa:'bicicleta de 48 V',price:'200 €',s:[['Energía','326 Wh'],['Capacidad','6,8 Ah'],['Potencia máxima','325 W'],['Medidas','31 × 7,5 cm'],['Peso','2,0 kg']]}];
+const wa=t=>'https://wa.me/34678841313?text='+encodeURIComponent(t);
+$('#models').innerHTML=MODELS.map(m=>`<article class="model"><div class="pic"><img data-snap="${m.id}" alt="Batería ${m.name}"></div><h3>${m.name}</h3><p class="price">${m.price} <small>IVA incluido</small></p><dl>${m.s.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><a class="btn" href="${wa('Hola, me interesa la batería para '+m.wa+'.')}">La quiero</a></article>`).join('');
+$('#form').addEventListener('submit',e=>{e.preventDefault();const v=i=>$('#f-'+i).value.trim();
+ location.href=wa(`Hola, soy ${v('name')}. Quiero un presupuesto de batería.\nVehículo: ${v('type')}\nModelo: ${v('model')}`+(v('volt')?`\nVoltaje: ${v('volt')}`:'')+(v('km')?`\nKilómetros al día: ${v('km')}`:''))});
+// Carrusel
+const rail=$('#rail'),cards=[...rail.children],dots=$('#dots');let cur=0;
+dots.innerHTML=cards.map((_,i)=>`<button aria-label="Tarjeta ${i+1}"><i></i></button>`).join('');
+const go=i=>rail.scrollTo({left:cards[Math.max(0,Math.min(cards.length-1,i))].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});
+const mark=()=>{const end=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;cur=end?cards.length-1:cards.reduce((b,c,i)=>{const d=x=>Math.abs(cards[x].offsetLeft-cards[0].offsetLeft-rail.scrollLeft);return d(i)<d(b)?i:b},0);[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur))};
+[...dots.children].forEach((d,i)=>d.onclick=()=>go(i));$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);rail.addEventListener('scroll',mark,{passive:true});mark();
+}
+</script>
+<script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t*t*(3-2*t);
+await Promise.race([document.fonts.load('italic 900 200px Inter'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+
+/* ---------- Texturas (unidad 3D: 1 = 10 cm) ---------- */
+let logoW=2048,seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function canvas(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c}
+const zinc=canvas(1024,1024,(g,w,h)=>{g.fillStyle='#b4b4b4';g.fillRect(0,0,w,h);
+  for(let i=0;i<2600;i++){const x=rnd()*w,y=rnd()*h,r=8+rnd()*26,v=150+rnd()*70|0;g.fillStyle=`rgba(${v},${v},${v},.28)`;g.beginPath();for(let k=0;k<6;k++){const a=k/6*6.28+rnd()*.7,q=r*(.5+rnd()*.7);g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}
+  for(let i=0;i<1500;i++){const v=rnd()>.5?255:70;g.strokeStyle=`rgba(${v},${v},${v},.05)`;const y=rnd()*h,x=rnd()*w;g.beginPath();g.moveTo(x,y);g.lineTo(x+80+rnd()*300,y);g.stroke()}});
+const logo=canvas(2048,400,(g,w,h)=>{const ink='#0b0b0c',gr='#1fb526',base=330,H=262,k=.17;g.font='italic 900 360px Inter,"Arial Black",sans-serif';g.textBaseline='alphabetic';let x=30;
+  const put=(s,gap=-4)=>{for(const c of s){g.fillStyle=ink;g.fillText(c,x,base);x+=g.measureText(c).width+gap}},at=(u,v)=>[x+u+v*k,base-v];
+  // P maciza con el rayo dentro
+  g.fillStyle=ink;g.beginPath();g.moveTo(...at(0,0));g.lineTo(...at(0,H));g.lineTo(...at(135,H));g.bezierCurveTo(...at(205,H),...at(240,H*.86),...at(240,H*.66));g.bezierCurveTo(...at(240,H*.46),...at(205,H*.33),...at(135,H*.33));g.lineTo(...at(110,H*.33));g.lineTo(...at(110,0));g.fill();
+  g.fillStyle=gr;g.beginPath();[[71,169],[102,169],[93,143],[111,141],[80,96],[81,121],[57,123]].forEach(q=>g.lineTo(x+q[0]*1.38,base-q[1]*1.35));g.fill();x+=246;
+  put('OSI');x+=6;
+  const cross=(d,c)=>{const W=236,a=70,b=166,m=83,n=179;g.fillStyle=c;g.beginPath();[[a+d,d],[b-d,d],[b-d,m+d],[W-d,m+d],[W-d,n-d],[b-d,n-d],[b-d,H-d],[a+d,H-d],[a+d,n-d],[d,n-d],[d,m+d],[a+d,m+d]].forEach(q=>g.lineTo(...at(...q)));g.fill()};cross(0,ink);cross(13,gr);x+=246;
+  put('IVE');logoW=Math.min(2048,x+50)});
+const seal=canvas(640,1000,(g,w,h)=>{g.fillStyle='#f7f7f5';g.fillRect(0,0,w,h);g.save();g.beginPath();g.rect(46,36,548,548);g.clip();g.fillStyle='#fff';g.fillRect(0,0,w,600);g.fillStyle='#e8141c';for(let i=-8;i<16;i++){g.beginPath();[[i*92,600],[i*92+46,600],[i*92+646,0],[i*92+600,0]].forEach(q=>g.lineTo(...q));g.fill()}g.fillStyle='#fff';g.fillRect(84,74,472,472);g.restore();
+  g.textAlign='center';g.fillStyle='#111';g.font='800 58px Inter,Arial,sans-serif';g.fillText('CERTIFICADO',320,146);g.fillText('SEGURIDAD',320,526);
+  g.fillStyle='#3f9f2c';g.beginPath();[[170,330],[246,286],[300,372],[420,196],[492,170],[492,262],[322,470],[282,470]].forEach(q=>g.lineTo(...q));g.fill();
+  g.fillStyle='#222';g.font='500 27px Inter,Arial,sans-serif';g.fillText('ENSAYOS REALIZADOS EN LABORATORIO AITEX',320,646,570);g.fillText('INFORME Nº 2025AN3326',320,700);['SOBRECARGA FORZADA','DESCARGA FORZADA','CORTOCIRCUITO','ESTRÉS TÉRMICO','VIBRACIÓN','CHOQUE'].forEach((t,i)=>g.fillText('√ - '+t,320,762+i*38))});
+
+/* ---------- Escena ---------- */
+function stage(cv,opt={}){
+  const r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=opt.exp||1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.1,60);cam.position.z=9;
+  // Estudio fotográfico: cajas de luz sobre negro
+  const st=new T.Scene();st.background=new T.Color(0x23272d);
+  const soft=(w,h,p,k,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);st.add(m)};
+  soft(3.2,9,[-5,8,-1],3.4,0xeaf2ff);soft(1.1,9,[2.5,8,-2],5);soft(10,3,[-2,.6,9],1.5,0xeaf2ff);soft(9,3,[1,-4.5,7],.55,0xdfe8f5);soft(7,6,[-3,7,-5],1.7,0xeaf2ff);soft(7,.5,[0,4.6,8],7);soft(2,7,[-8,2,3],3.5,0xdfeaff);soft(.8,8,[8,2,1],12);soft(10,7,[0,-6,1.5],1.5,0xe6eef8);soft(9,1,[0,-5,6],.9,0xbfffc4);soft(7,2,[0,3,-8],1.6);
+  const pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(st,.02).texture;scene.environmentIntensity=.95;
+  const key=new T.DirectionalLight(0xffffff,1.15);key.position.set(-3,7,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4});key.shadow.bias=-.0004;key.shadow.normalBias=.01;key.shadow.radius=5;scene.add(key);
+  const s={r,scene,cam,cv,on:false,shift:[0,0],size(w=cv.clientWidth,h=cv.clientHeight){r.setSize(w,h,false);cam.aspect=w/h;s.w=w;s.h=h;s.fit=Math.max(1,(opt.fit||1.35)/cam.aspect*(w<700?.76:1));if(s.shift[0]||s.shift[1])cam.setViewOffset(w,h,-w*s.shift[0],-h*s.shift[1],w,h);cam.updateProjectionMatrix()}};
+  if(!opt.off){new ResizeObserver(()=>{s.resize?.();s.size()}).observe(cv);new IntersectionObserver(e=>{s.on=e[e.length-1].isIntersecting},{rootMargin:'100px'}).observe(cv)}
+  return s}
+function mats(){
+  const tx=(c,rx=1,ry=1)=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t};
+  const rough=new T.CanvasTexture(zinc);rough.wrapS=rough.wrapT=T.RepeatWrapping;
+  const M=(o)=>new T.MeshPhysicalMaterial(o);
+  const lt=tx(logo);lt.wrapS=lt.wrapT=T.ClampToEdgeWrapping;lt.repeat.set(logoW/2048,1);
+  return {steel:M({color:0xb4bac1,metalness:1,roughness:.5,map:tx(zinc),roughnessMap:rough,bumpMap:rough,bumpScale:.25}),edge:M({color:0xb9bec4,metalness:1,roughness:.3}),
+   logo:new T.MeshPhysicalMaterial({map:lt,transparent:true,roughness:.7,envMapIntensity:.45,polygonOffset:true,polygonOffsetFactor:-2}),
+   wrap:M({color:0x5450a6,roughness:.36,clearcoat:.7,clearcoatRoughness:.2}),ring:M({color:0xb9bfd8,roughness:.5}),
+   nickel:M({color:0xb9b5ab,metalness:1,roughness:.33}),foam:M({color:0x1c1d20,roughness:.95}),brass:M({color:0xc99a4a,metalness:1,roughness:.28}),
+   pcb:M({color:0x14703a,roughness:.42,clearcoat:.6}),chip:M({color:0x1b1d20,roughness:.45}),alu:M({color:0xaeb4ba,metalness:1,roughness:.35}),copper:M({color:0xd98a4e,metalness:1,roughness:.3}),
+   seal:new T.MeshPhysicalMaterial({map:tx(seal),roughness:.55,envMapIntensity:.6,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}),disc:M({color:0x55585c,roughness:.75}),
+   red:M({color:0xb5121b,roughness:.38,clearcoat:.4}),black:M({color:0x131315,roughness:.42,clearcoat:.3}),blackIn:M({color:0x131315,roughness:.45,side:T.DoubleSide}),white:M({color:0xe8e8e8,roughness:.5})}}
+const box=(w,h,d,m,x=0,y=0,z=0,r=.012)=>{const o=new T.Mesh(new RoundedBoxGeometry(w,h,d,3,Math.min(r,w/2.1,h/2.1,d/2.1)),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
+const tube=(pts,r,m)=>{const o=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),48,r,10),m);o.castShadow=o.receiveShadow=true;return o};
+const inst=(g,m,list)=>{const o=new T.InstancedMesh(g,m,list.length),d=new T.Object3D();list.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);d.updateMatrix();o.setMatrixAt(i,d.matrix)});o.castShadow=o.receiveShadow=true;return o};
+// Regleta negra de dos polos, como la real
+function strip(m){const g=new T.Group();g.add(box(.36,.13,.25,m.black,0,0,0,.02));
+  for(const x of[-.1,.1])for(const z of[-.075,.075]){const c=new T.Mesh(new T.CylinderGeometry(.05,.056,.15,24,1,true),m.blackIn),s=new T.Mesh(new T.CylinderGeometry(.036,.036,.02,20),m.alu);c.castShadow=true;c.position.set(x,.13,z);s.position.set(x,.15,z);g.add(c,s,box(.056,.003,.01,m.chip,x,.1615,z,.001))}
+  return g}
+function cable(m,x,y,z){const g=new T.Group(),t=strip(m);
+  g.add(tube([[x-.1,y,z+.04],[x+.12,y+.02,z+.06],[x+.28,y+.1,z+.075],[x+.46,y+.16,z+.075]],.03,m.red),tube([[x-.1,y,z-.05],[x+.14,y-.02,z-.07],[x+.3,y+.08,z-.075],[x+.46,y+.15,z-.075]],.03,m.black));
+  const r=new T.Mesh(new T.TorusGeometry(.085,.016,12,32),m.black);r.rotation.y=Math.PI/2;r.scale.y=.8;r.position.set(x+.004,y,z);g.add(r);
+  t.position.set(x+.6,y+.19,z);t.rotation.z=.22;g.add(t);return g}
+
+/* ---------- Batería de patinete, por capas ---------- */
+function pack(m){
+  const g=new T.Group(),L={};for(const k of ['shell','cap','foamT','nickT','cells','nickB','foamB','base','bms'])g.add(L[k]=new T.Group());
+  const X=3,Z=1.45,Y=.9,t=.025;
+  L.shell.add(box(X-.16,t,Z,m.steel,-.08,Y/2,0),box(X-.16,Y,t,m.steel,-.08,0,Z/2-t/2),box(X-.16,Y,t,m.steel,-.08,0,-Z/2+t/2),box(t,Y,Z,m.steel,-X/2+t/2,0,0));
+  const lg=new T.Mesh(new T.PlaneGeometry(1.75,1.75*400/logoW),m.logo);lg.rotation.x=-Math.PI/2;lg.position.set(-.08,Y/2+t/2+.003,0);L.shell.add(lg);
+  // Tapa lateral con tornillos
+  L.cap.add(box(.22,.02,Z+.04,m.steel,X/2-.09,Y/2+.022,0),box(.22,Y+.04,.02,m.steel,X/2-.09,0,Z/2+.012),box(.22,Y+.04,.02,m.steel,X/2-.09,0,-Z/2-.012),box(.022,Y+.06,Z+.044,m.steel,X/2+.02,0,0));
+  for(const z of[-.5,.5])L.cap.add(box(.1,.006,.1,m.brass,X/2-.15,Y/2+.034,z,.002),box(.006,.02,.1,m.brass,X/2-.203,Y/2+.025,z,.002),box(.09,.006,.1,m.brass,X/2-.248,Y/2+.016,z,.002));
+  {const c=cable(m,0,0,0);c.rotation.y=Math.PI/2;c.position.set(X/2-.26,.18,-Z/2-.02);L.cap.add(c)}
+  L.base.add(box(X-.02,t,Z-.03,m.steel,0,-Y/2,0));
+  // Celdas 13 × 6
+  const P=.212,nx=13,nz=6,cx=i=>(i-(nx-1)/2)*P-.05,cz=j=>(j-(nz-1)/2)*P,all=[];for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)all.push([cx(i),0,cz(j)]);
+  L.cells.add(inst(new T.CylinderGeometry(.103,.103,.69,36),m.wrap,all));
+  const lathe=new T.LatheGeometry([[.103,.333],[.1035,.345],[.098,.352],[.066,.352],[.064,.342]].map(p=>new T.Vector2(...p)),36);m.ring.side=T.DoubleSide;L.cells.add(inst(lathe,m.ring,all));
+  L.cells.add(inst(new T.CylinderGeometry(.062,.064,.012,30),m.nickel,all.map(p=>[p[0],.346,p[2]])),inst(new T.CylinderGeometry(.042,.046,.014,30),m.nickel,all.map(p=>[p[0],.355,p[2]])));
+  L.cells.add(inst(new T.CylinderGeometry(.09,.09,.01,30),m.nickel,all.map(p=>[p[0],-.348,p[2]])));
+  // Soporte de celdas
+  L.cells.add(box(nx*P+.03,.05,.02,m.black,-.05,.25,nz*P/2+.008),box(nx*P+.03,.05,.02,m.black,-.05,-.25,nz*P/2+.008),box(nx*P+.03,.05,.02,m.black,-.05,.25,-nz*P/2-.008));
+  // Pletinas de níquel en escalera
+  const strips=(grp,off,y)=>{const rails=[],bars=[],dots=[];for(let i=off;i<nx;i+=2){const duo=i+1<nx&&i>=0;for(const k of duo?[i,i+1]:[Math.max(i,0)]){rails.push([cx(k),y,0]);for(let j=0;j<nz;j++)for(const a of[-.016,.016])dots.push([cx(k)+a,y+.006*Math.sign(y),cz(j)])}
+      if(duo)for(let j=0;j<nz;j++)bars.push([cx(i)+P/2,y,cz(j)])}
+    grp.add(inst(new RoundedBoxGeometry(.076,.009,nz*P-.08,2,.004),m.nickel,rails),inst(new RoundedBoxGeometry(P,.0085,.07,2,.004),m.nickel,bars),inst(new T.CylinderGeometry(.007,.007,.003,10),m.alu,dots))};
+  strips(L.nickT,0,.369);strips(L.nickB,-1,-.362);
+  for(let i=0;i<6;i++){const x=cx(i*2)+P/2,z=.5-i*.13;L.nickT.add(tube([[x,.378,z],[x+.12,.41,z-.02],[mix(x,1.3,.6),.415,z-.05*i+.06],[1.33,.4,.42-i*.15]],.0085,i?m.red:m.black))}
+  for(const[k,y]of[['foamT',.418],['foamB',-.405]])L[k].add(box(2.84,.036,1.34,m.foam,-.05,y,0,.016));
+  // BMS
+  const b=L.bms,bx=1.42;b.add(box(.018,.72,1.24,m.pcb,bx,0,0,.006));
+  b.add(box(.05,.2,1.0,m.alu,bx+.034,.2,0,.01));for(let i=0;i<9;i++)b.add(box(.05,.2,.012,m.alu,bx+.05,.2,-.44+i*.11,.003));
+  for(let i=0;i<8;i++)b.add(box(.026,.08,.07,m.chip,bx+.02,-.02,-.42+i*.12,.006),box(.02,.02,.05,m.nickel,bx+.018,-.075,-.42+i*.12,.003));
+  b.add(box(.03,.15,.15,m.chip,bx+.022,-.2,-.12,.006),box(.028,.09,.14,m.chip,bx+.02,-.2,.16,.006),box(.07,.07,.4,m.white,bx+.04,-.3,.36,.01));
+  for(let i=0;i<13;i++)b.add(box(.012,.02,.012,m.brass,bx+.078,-.3,.2+i*.027,.002));
+  const cap=new T.Mesh(new T.CylinderGeometry(.045,.045,.07,24),m.black);cap.rotation.z=Math.PI/2;cap.position.set(bx+.044,-.2,-.4);b.add(cap);
+  for(let i=0;i<22;i++)b.add(box(.012,.018,.032,i%3?m.chip:m.copper,bx+.014,-.13-(i%2)*.17,-.56+i*.036,.003));
+  for(const y of[-.32,.32])for(const z of[-.57,.57]){const s=new T.Mesh(new T.CylinderGeometry(.022,.022,.012,20),m.brass);s.rotation.z=Math.PI/2;s.position.set(bx+.014,y,z);b.add(s)}
+  // a: apertura de carcasa · e: separación de capas · c: salida de tapa y BMS
+  g.pose=(a,e,c)=>{L.shell.position.y=a*1.45;L.base.position.y=-e*.75;L.foamT.position.y=a*.45+e*.42;L.nickT.position.y=e*.26;L.nickB.position.y=-e*.22;L.foamB.position.y=-e*.48;L.cap.position.x=c*1.5+a*.35;L.bms.position.x=c*.55;L.shell.visible=a<2.6;L.foamT.visible=a<2.6;L.cap.visible=c<1.6};
+  g.pose(0,0,0);return g}
+
+/* ---------- Batería de botella ---------- */
+function bottle(m,len,rad,b48){const g=new T.Group(),i=new T.Group(),e=.05;
+  const body=new T.Mesh(new T.CylinderGeometry(rad,rad,len-2*e,96),m.steel);body.castShadow=body.receiveShadow=true;i.add(body);
+  for(const s of[-1,1]){const d=new T.Mesh(new T.CylinderGeometry(rad+.004,rad+.004,e,96),m.disc);d.position.y=s*(len/2-e/2);d.castShadow=true;i.add(d);const l=new T.Mesh(new T.TorusGeometry(rad,.006,10,96),m.edge);l.rotation.x=Math.PI/2;l.position.y=s*(len/2-e);i.add(l)}
+  // Vinilos curvados sobre el tubo
+  const wrap=(mat,nx,ny,f)=>{const o=new T.PlaneGeometry(1,1,nx,ny),p=o.attributes.position,n=o.attributes.normal;for(let k=0;k<p.count;k++){const[a,y]=f(p.getX(k),p.getY(k));p.setXYZ(k,Math.sin(a)*(rad+.004),y,Math.cos(a)*(rad+.004));n.setXYZ(k,Math.sin(a),0,Math.cos(a))}i.add(new T.Mesh(o,mat))};
+  const w=1.95,lh=w*400/logoW;wrap(m.logo,1,40,(x,y)=>[-y*lh/rad,x*w+(b48?-.2:-.04)]);
+  wrap(m.seal,30,1,(x,y)=>[x*.4/rad+(b48?0:.98),y*.62+(b48?len/2-.42:.12)]);
+  i.add(cable(m,rad,len/2-.22,0));i.rotation.set(-.55,0,-Math.PI/2);g.add(i);return g}
+
+const hang=(g,tilt,spin,roll,f=[0,0,0])=>{g.rotation.set(tilt,spin,roll);g.position.set(0,0,0).sub(new T.Vector3(...f).applyEuler(g.rotation))};
+try{
+/* Imágenes fijas para tarjetas, creadas con los mismos modelos */
+{ const cv=document.createElement('canvas'),s=stage(cv,{off:true}),m=mats(),o={box:pack(m),b36:bottle(m,2.8,.45),b48:bottle(m,3.1,.375,true)};s.r.setPixelRatio(1);
+  s.scene.background=new T.Color(0x0b0c0e);
+  const shot=(k,w,h,obj,set,dist,sh=[0,0])=>{s.cam.clearViewOffset();s.shift=sh;s.size(w,h);s.scene.add(obj);set(obj);s.cam.position.z=dist;s.r.render(s.scene,s.cam);const u=cv.toDataURL('image/jpeg',.92);document.querySelectorAll(`[data-snap=${k}]`).forEach(i=>i.src=u);s.scene.remove(obj)};
+  const narrow=innerWidth<=700;
+  s.scene.background.set(0x111113);
+  shot('cells',narrow?900:1600,narrow?1000:960,o.box,g=>{g.pose(9,0,9);hang(g,.72,-.62,.06,[.2,.3,0])},narrow?6.4:6,narrow?[0,0]:[.23,0]);
+  shot('bms',narrow?900:1600,narrow?1000:960,o.box,g=>{g.pose(9,.0,2);hang(g,.42,-1.02,0,[1.75,0,0])},narrow?6:6.3,narrow?[0,0]:[.24,0]);
+  s.scene.background.set(0x0b0c0e);
+  shot('box',900,640,o.box,g=>{g.pose(0,0,0);hang(g,.85,-.42,.1)},8.4);
+  shot('b36',900,640,o.b36,g=>hang(g,.25,-.35,.32),8.4);shot('b48',900,640,o.b48,g=>hang(g,.25,-.35,.32),8.4);
+  s.r.dispose();s.r.forceContextLoss() }
+
+const live=[];
+/* Portada */
+{ const s=stage($('#c-hero'),{fit:1.5,exp:1.3}),g=pack(mats());s.scene.add(g);s.resize=()=>s.shift=[0,innerWidth>700?.115:.05];const t0=performance.now();
+  s.tick=t=>{const k=still?1:1-Math.pow(1-clamp((t-t0)/2600),4),y=clamp(scrollY/innerHeight);
+    hang(g,mix(.2,.86,k)-y*.5,mix(-1.5,-.3,k)+(still?0:Math.sin(t/3800)*.07),.05);s.scene.environmentRotation.y=mix(2.6,0,k)+(still?0:Math.sin(t/3000)*.25);s.cam.position.z=mix(10,9,k)*s.fit};live.push(s)}
+
+/* Desmontaje con scroll */
+{ const s=stage($('#c-pin'),{fit:1.3}),g=pack(mats()),pin=$('#pin'),caps=[...pin.querySelectorAll('.cap')];s.scene.add(g);
+  s.resize=()=>s.shift=innerWidth>820?[.16,0]:[0,-.14];
+  //     tilt spin  a   e   c   foco            dist
+  const K=[[.72,-.45,0,0,0,[0,0,0],8.8],[.42,-.55,.75,0,0,[.25,.45,0],11.4],[.3,-.72,1.05,1,.25,[.3,.35,0],12.8],[.8,-.62,3,.0,1.7,[0,.2,0],8],[.34,-1.08,3,0,1.7,[1.75,0,0],5.6]];
+  let p=0;s.tick=()=>{const b=pin.getBoundingClientRect(),q=clamp(-b.top/(b.height-innerHeight));p=still?q:mix(p,q,.09);if(Math.abs(p-q)<1e-4)p=q;
+    const f=p*(K.length-1),i=Math.min(K.length-2,Math.floor(f)),u=ease(clamp((f-i-.22)/.56)),A=K[i],B=K[i+1],v=n=>mix(A[n],B[n],u);
+    g.pose(v(2),v(3),v(4));hang(g,v(0),v(1),0,A[5].map((x,n)=>mix(x,B[5][n],u)));s.cam.position.z=v(6)*s.fit;
+    const n=Math.round(f);caps.forEach((c,j)=>c.classList.toggle('on',j===n));$('#bar').style.transform=`scaleY(${p})`};live.push(s)}
+
+/* Visor */
+{ const s=stage($('#c-view'),{fit:1.3}),m=mats(),o={box:pack(m),b36:bottle(m,2.8,.45),b48:bottle(m,3.1,.375,true)},cv=s.cv;let now,spin=-.5,tilt=.6,ts=-.5,tt=.6,drag=null;
+  const pick=$('#pick');pick.innerHTML=MODELS.map(x=>`<button data-id="${x.id}">${x.tab}</button>`).join('');
+  const choose=id=>{if(now)s.scene.remove(o[now]);now=id;s.scene.add(o[id]);ts=-.5;tt=id==='box'?.7:.2;spin=ts-1.4;const x=MODELS.find(z=>z.id===id);$('#v-out').innerHTML=`${x.name}<span>${x.s[3][1]}, ${x.s[4][1]}</span>`;[...pick.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))};
+  pick.onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.id)};choose('box');
+  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;ts+=(e.clientX-drag[0])*.009;tt=clamp(tt+(e.clientY-drag[1])*.006,-.5,1.5);drag=[e.clientX,e.clientY]};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+  s.tick=()=>{if(!drag&&!still)ts+=.0012;spin=mix(spin,ts,still?1:.09);tilt=mix(tilt,tt,still?1:.09);hang(o[now],tilt,spin,now==='box'?0:.18);s.cam.position.z=9.6*s.fit};live.push(s)}
+
+const loop=t=>{for(const s of live)if(s.on&&s.w){s.tick(t);s.r.render(s.scene,s.cam)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+}catch(e){console.error(e);document.querySelectorAll('[data-snap]').forEach(i=>{if(!i.src)i.src='https://primary.jwwb.nl/public/p/f/f/temp-rezkqtnylrvzfcbbnpgr/'+(i.dataset.snap[0]==='b'&&i.dataset.snap!=='box'&&i.dataset.snap!=='bms'?'botella-700w-high.jpg':'image-high.png')})}
+</script>
+</body>
+</html>
