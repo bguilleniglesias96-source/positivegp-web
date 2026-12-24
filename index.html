@@ -191,7 +191,7 @@ form .btn{min-height:52px;margin-top:8px}
   </div></div>
   <div class="wrap sec"><div class="head mid"><h2>Más camino. Menos enchufe.</h2><p class="lead">La batería de 48 V para patinete, en cifras.</p></div>
     <dl class="nums">
-      <div><dt>de energía</dt><dd>1.200 Wh</dd></div><div><dt>de capacidad</dt><dd>25 Ah</dd></div><div><dt>de potencia máxima</dt><dd>50 W</dd></div>
+      <div><dt>de energía</dt><dd>1.200 Wh</dd></div><div><dt>de capacidad</dt><dd>25 Ah</dd></div><div><dt>de potencia instantánea</dt><dd>2.500 W</dd></div>
       <div><dt>ciclos de carga, normalmente</dt><dd>+300</dd></div><div><dt>de peso</dt><dd>6,8 kg</dd></div><div><dt>de garantía</dt><dd>3 años</dd></div>
     </dl></div>
 </section>
@@ -258,9 +258,9 @@ const $=s=>document.querySelector(s);
 const tests=[['Sobrecarga forzada','Más carga de la que debería admitir.'],['Descarga forzada','Vaciada más allá de su límite.'],['Cortocircuito','El peor fallo eléctrico, provocado.'],['Estrés térmico','Cambios extremos de temperatura.'],['Vibración','La de miles de kilómetros de asfalto.'],['Choque','Impactos bruscos y repetidos.']];
 $('#tests').innerHTML=tests.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span><svg viewBox="0 0 24 24" role="img" aria-label="Superado"><path d="m4 13 5.500 5.500L20 6"/></svg></li>`).join('');
 window.MODELS=[
- {id:'box',tab:'Patinete',name:'Patinete 48 V',wa:'patinete de 48 V',price:'575 €',s:[['Energía','1.200 Wh'],['Capacidad','25 Ah'],['Potencia máxima','50 W'],['Medidas','30 × 14,5 × 9 cm'],['Peso','6,8 kg']]},
- {id:'b36',tab:'Bici 36 V',name:'Bicicleta 36 V',wa:'bicicleta de 36 V',price:'350 €',s:[['Energía','612 Wh'],['Capacidad','17 Ah'],['Potencia máxima','700 W'],['Medidas','28 × 9 cm'],['Peso','3,2 kg']]},
- {id:'b48',tab:'Bici 48 V',name:'Bicicleta 48 V',wa:'bicicleta de 48 V',price:'200 €',s:[['Energía','326 Wh'],['Capacidad','6,8 Ah'],['Potencia máxima','325 W'],['Medidas','31 × 7,5 cm'],['Peso','2,0 kg']]}];
+ {id:'box',tab:'Patinete',name:'Patinete 48 V',wa:'patinete de 48 V',price:'575 €',s:[['Energía','1.200 Wh'],['Capacidad','25 Ah'],['Potencia instantánea','2.500 W'],['Medidas','30 × 14,5 × 9 cm'],['Peso','6,8 kg']]},
+ {id:'b36',tab:'Bici 36 V',name:'Bicicleta 36 V',wa:'bicicleta de 36 V',price:'350 €',s:[['Energía','612 Wh'],['Capacidad','17 Ah'],['Potencia instantánea','1.440 W'],['Medidas','28 × 9 cm'],['Peso','3,2 kg']]},
+ {id:'b48',tab:'Bici 48 V',name:'Bicicleta 48 V',wa:'bicicleta de 48 V',price:'200 €',s:[['Energía','326 Wh'],['Capacidad','6,8 Ah'],['Potencia instantánea','770 W'],['Medidas','31 × 7,5 cm'],['Peso','2,0 kg']]}];
 const wa=t=>'https://wa.me/34678841313?text='+encodeURIComponent(t);
 $('#models').innerHTML=MODELS.map(m=>`<article class="model"><div class="pic"><img data-snap="${m.id}" alt="Batería ${m.name}"></div><h3>${m.name}</h3><p class="price">${m.price} <small>IVA incluido</small></p><dl>${m.s.map(s=>`<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><a class="btn" href="${wa('Hola, me interesa la batería para '+m.wa+'.')}">La quiero</a></article>`).join('');
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=i=>$('#f-'+i).value.trim();
